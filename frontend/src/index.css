@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --color-bg: #16151a;
+  --color-surface: #1e1c24;
+  --color-surface-2: #262430;
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-strong: rgba(255, 255, 255, 0.12);
+  --color-accent: #6c5ce7;
+  --color-accent-hover: #7d6ef0;
+  --color-accent-soft: rgba(108, 92, 231, 0.14);
+  --color-text: #f2f0f5;
+  --color-muted: #a5a1b3;
+  --color-subtle: #726d82;
+  --color-faint: #4a4658;
+  --color-success: #34c78e;
+  --color-warning: #e8b23d;
+  --color-danger: #e0607a;
+  --color-info: #4ea1f0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #322f3d;
+  border-radius: 8px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-subtle);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 0.8s linear infinite;
+}
