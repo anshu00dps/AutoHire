@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# JobFlow AI — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React + TypeScript + Vite frontend for JobFlow AI, deployed to GitHub Pages at
+[anshu00dps.github.io/AutoHire](https://anshu00dps.github.io/AutoHire/).
 
-Currently, two official plugins are available:
+See the [project blueprint](../JobFlow_AI_Project_Blueprint.md) for the full
+product and architecture context. This app currently runs against typed mock
+data (see `src/data/` and `src/hooks/`) since the FastAPI + LangGraph backend
+described in the blueprint doesn't exist yet — those hooks are the seam where
+real API calls will replace the mock data.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Development
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # start the dev server
+npm run build    # type-check + production build to dist/
+npm run preview  # preview the production build locally
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Deployment
+
+Pushes to `main` that touch `frontend/**` trigger
+[`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml),
+which builds this app and publishes `dist/` to GitHub Pages. `vite.config.ts`
+sets `base: '/AutoHire/'` to match the project Pages URL.
